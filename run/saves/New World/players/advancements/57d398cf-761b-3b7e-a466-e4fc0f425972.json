@@ -1,0 +1,9 @@
+{
+  "minecraft:recipes/decorations/crafting_table": {
+    "criteria": {
+      "unlock_right_away": "2026-12-02 16:14:22 +0400"
+    },
+    "done": true
+  },
+  "DataVersion": 5023
+}
