@@ -1,6 +1,7 @@
 package echoid.classcraft;
 
 import echoid.classcraft.block.ModBlocks;
+import echoid.classcraft.commands.ModCommands;
 import echoid.classcraft.item.ModItems;
 import net.fabricmc.api.ModInitializer;
 
@@ -17,7 +18,7 @@ public class ClassCraft implements ModInitializer {
 	public void onInitialize(){
         ModItems.registerModItems();
         ModBlocks.registerModBlocks();
-
+        ModCommands.registerCommands();
 	}
 
 	public static Identifier id(String path) {

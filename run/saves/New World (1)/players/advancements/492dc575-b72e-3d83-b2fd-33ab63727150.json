@@ -1,0 +1,16 @@
+{
+  "minecraft:adventure/adventuring_time": {
+    "criteria": {
+      "minecraft:jungle": "2026-12-02 23:57:04 +0400",
+      "minecraft:river": "2026-12-02 23:56:52 +0400"
+    },
+    "done": false
+  },
+  "minecraft:recipes/decorations/crafting_table": {
+    "criteria": {
+      "unlock_right_away": "2026-12-02 23:56:43 +0400"
+    },
+    "done": true
+  },
+  "DataVersion": 5023
+}

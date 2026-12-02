@@ -1,2 +1,8 @@
 /5e
 /refresh
+/class
+/clas
+/classmenu
+/classmenu Player516
+/classmenu
+/classmenu Player356
