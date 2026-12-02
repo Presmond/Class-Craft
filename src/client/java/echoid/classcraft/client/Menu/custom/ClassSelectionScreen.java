@@ -5,12 +5,10 @@ import echoid.classcraft.data.classification.Race;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageWidget;
-import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
-import java.util.List;
 import java.util.Vector;
 
 public class ClassSelectionScreen extends Screen {
@@ -65,7 +63,7 @@ public class ClassSelectionScreen extends Screen {
         this.removeWidget(background);
     }
     private void draw(){
-        background = ImageWidget.texture(backgroundWidth, backgroundHeight, Identifier.fromNamespaceAndPath(ClassCraft.MOD_ID, "textures/class_selection_screen_background.png"), 5, 5);
+        background = ImageWidget.sprite(backgroundWidth, backgroundHeight, Identifier.fromNamespaceAndPath(ClassCraft.MOD_ID, "class_selection_screen_background"));;
         backgroundCordX = (screenX - backgroundWidth) / 2;
         backgroundCordY = (screenY - backgroundHeight) / 2;
         background.setPosition(backgroundCordX, backgroundCordY);
@@ -113,7 +111,7 @@ public class ClassSelectionScreen extends Screen {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
         graphics.text(this.font, mainTitle, (screenX - this.font.width(mainTitle))/2, 40 - this.font.lineHeight - 10, 0xFFFFFFFF, true);
-        graphics.text(this.font, subTitle, (backgroundCordX + 10), backgroundCordY + this.font.lineHeight, 0xFFFFFFFF, true);
+        graphics.text(this.font, subTitle, (backgroundCordX + 10), backgroundCordY + this.font.lineHeight, 0xFF000000, false);
 
     }
 
