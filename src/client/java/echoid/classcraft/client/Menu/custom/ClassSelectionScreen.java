@@ -1,6 +1,7 @@
 package echoid.classcraft.client.Menu.custom;
 
 import echoid.classcraft.ClassCraft;
+import echoid.classcraft.data.classification.Race;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageWidget;
@@ -27,7 +28,8 @@ public class ClassSelectionScreen extends Screen {
     private int backgroundHeight = 250;
     private int backgroundCordX;
     private int backgroundCordY;
-    private Vector<String> Races = new Vector<>();
+    private Vector<Race> Races = new Vector<>();
+    private Race playerRace;
     private int index = 0;
 
     private int selectionIndex = 0;
@@ -44,10 +46,18 @@ public class ClassSelectionScreen extends Screen {
     }
 
     private void registerRaces(){
-        Races.add("Ork");
-        Races.add("Elf");
+        Races.add(new Race("Aasimar", ""));
+        Races.add(new Race("Dragonborn", ""));
+        Races.add(new Race("Dwarf", ""));
+        Races.add(new Race("Elf", ""));
+        Races.add(new Race("Gnome", ""));
+        Races.add(new Race("Goliath", ""));
+        Races.add(new Race("Halfling", ""));
+        Races.add(new Race("Human", ""));
+        Races.add(new Race("Orc", ""));
+        Races.add(new Race("Tiefling", ""));
 
-        subTitle = Races.get(index);
+        subTitle = Races.get(index).getName();
     }
 
     private void deleteGui(){
@@ -63,7 +73,13 @@ public class ClassSelectionScreen extends Screen {
         this.addRenderableWidget(background);
 
         button = Button.builder(Component.nullToEmpty("Select"), (btn) -> {
-            index = 0;
+            switch (selectionIndex) {
+                case 0: playerRace = Races.get(index);
+                break;
+            }
+            selectionIndex++;
+            index = -1;
+            nextRace();
             // mere
         }).bounds((screenX - buttonWidth) / 2, screenY - buttonHeight - 20, buttonWidth, buttonHeight).build();
 
@@ -82,13 +98,13 @@ public class ClassSelectionScreen extends Screen {
 
     void nextRace(){
         switch (selectionIndex) {
-            case 0: subTitle = Races.get((++index) % Races.toArray().length);
+            case 0: subTitle = Races.get((++index) % Races.toArray().length).getName();
                 break;
         }
     }
     void previousRace(){
         switch (selectionIndex) {
-            case 0: subTitle = Races.get((--index) % Races.toArray().length);
+            case 0: subTitle = Races.get((--index) % Races.toArray().length).getName();
                 break;
         }
     }
