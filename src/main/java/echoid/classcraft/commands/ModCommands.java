@@ -12,17 +12,10 @@ public class ModCommands {
     // Command -> player
     // player -> UI
 
-    Command<CommandSourceStack> classSelection = context -> {
-
+    Command<CommandSourceStack> command = context -> {
+        CommandSourceStack source = context.getSource();
         return 0;
     };
 
-    public void registerCommand(){
-        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
-            dispatcher.register(Commands.literal("class_selection").executes(context -> {
-                context.getSource().sendSuccess(() -> Component.literal("Called /class_selection"), false);
-                return Command.SINGLE_SUCCESS;
-            }));
-        });
-    }
+
 }
