@@ -13,8 +13,8 @@ import java.util.Vector;
 
 public class ClassSelectionScreen extends Screen {
 
-    private int screenX = this.minecraft.gui.screen().width;
-    private int screenY = this.minecraft.gui.screen().width;
+    private int screenX;
+    private int screenY ;
     private Button button;
     private int buttonWidth = 120;
     private int buttonHeight = 20;
@@ -31,7 +31,7 @@ public class ClassSelectionScreen extends Screen {
     private int index = 0;
 
     private int selectionIndex = 0;
-    private String mainTitle = "Select Character Parameters";
+    private String mainTitle = "Select Character Race";
     private String subTitle;
 
     public ClassSelectionScreen(Component title) {
@@ -40,7 +40,14 @@ public class ClassSelectionScreen extends Screen {
 
     @Override
     protected void init() {
-        registerRaces();
+        screenX = this.width;
+        screenY = this.height;
+
+        if (Races.isEmpty()) {
+            registerRaces();
+        }
+
+        draw();
     }
 
     private void registerRaces(){
@@ -72,7 +79,9 @@ public class ClassSelectionScreen extends Screen {
 
         button = Button.builder(Component.nullToEmpty("Select"), (btn) -> {
             switch (selectionIndex) {
-                case 0: playerRace = Races.get(index);
+                case 0:
+                    playerRace = Races.get(index);
+                    mainTitle = "Select Character Class";
                 break;
             }
             selectionIndex++;

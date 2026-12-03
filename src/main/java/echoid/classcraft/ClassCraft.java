@@ -3,6 +3,7 @@ package echoid.classcraft;
 import echoid.classcraft.block.ModBlocks;
 import echoid.classcraft.commands.ModCommands;
 import echoid.classcraft.item.ModItems;
+import echoid.classcraft.networking.ModNetworking;
 import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.resources.Identifier;
@@ -19,7 +20,8 @@ public class ClassCraft implements ModInitializer {
         ModItems.registerModItems();
         ModBlocks.registerModBlocks();
         ModCommands.registerCommands();
-	}
+        ModNetworking.registerPackets();
+    }
 
 	public static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);

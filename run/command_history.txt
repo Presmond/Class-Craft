@@ -6,3 +6,7 @@
 /classmenu Player516
 /classmenu
 /classmenu Player356
+/classmenu Player601
+/classmenu
+/classmenu Player186
+/classmenu

@@ -1,0 +1,18 @@
+{
+  "minecraft:adventure/adventuring_time": {
+    "criteria": {
+      "minecraft:forest": "2026-12-03 14:13:21 +0400",
+      "minecraft:taiga": "2026-12-03 14:13:26 +0400",
+      "minecraft:grove": "2026-12-03 14:13:02 +0400",
+      "minecraft:meadow": "2026-12-03 14:13:14 +0400"
+    },
+    "done": false
+  },
+  "minecraft:recipes/decorations/crafting_table": {
+    "criteria": {
+      "unlock_right_away": "2026-12-03 14:12:56 +0400"
+    },
+    "done": true
+  },
+  "DataVersion": 5023
+}
